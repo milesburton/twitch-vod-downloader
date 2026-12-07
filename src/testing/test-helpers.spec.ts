@@ -71,12 +71,14 @@ describe("testing/test-helpers", () => {
 		expect(configured.ok).toBe(true);
 		expect(configured.status).toBe(201);
 		expect(await configured.json()).toEqual({ value: 123 });
+		expect(await configured.text()).toBe('{"value":123}');
 
 		const fallback = await fetchMock(
 			new URL("https://api.example.com/missing"),
 		);
 		expect(fallback.ok).toBe(false);
 		expect(fallback.status).toBe(404);
+		expect(await fallback.json()).toEqual({ error: "Not found" });
 		expect(await fallback.text()).toBe("Not found");
 	});
 
